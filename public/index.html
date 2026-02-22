@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Issue Reporting System - Report and track issues efficiently.">
+    <title>Issue Reporting System</title>
+    <!-- Use Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Issue Tracker</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Report Issue</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>Issue Reporting System</h1>
+            <p>Report and track your field issues efficiently.</p>
+        </header>
+
+        <section class="form-section">
+            <h2>Report a New Issue</h2>
+            <form id="issueForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="site">Site</label>
+                        <select id="site" name="site" required>
+                            <option value="" disabled selected>Select Site...</option>
+                            <option value="12A">12A</option>
+                            <option value="12X">12X</option>
+                            <option value="12I">12I</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="issue_type">Issue Type</label>
+                        <select id="issue_type" name="issue_type" required>
+                            <option value="" disabled selected>Select Issue Type...</option>
+                            <option value="bug">bug</option>
+                            <option value="CIP">CIP</option>
+                            <option value="New">New</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reporter">Reporter</label>
+                        <input type="text" id="reporter" name="reporter" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="report_date">Report Date</label>
+                        <input type="date" id="report_date" name="report_date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Issue Description</label>
+                    <textarea id="description" name="description" rows="5" placeholder="Describe the issue in detail"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">Submit Issue</button>
+            </form>
+        </section>
+
+        <section class="issues-list-section">
+            <h2>Current Issues</h2>
+            <div id="issuesContainer" class="issues-container">
+                <!-- Issues will be dynamically injected here via JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal for resolving issues -->
+    <div id="resolveModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="modal-title">Resolve Issue</h2>
+            <form id="resolveForm">
+                <input type="hidden" id="resolve_id" name="resolve_id">
+
+                <div class="form-group">
+                    <label for="resolver">Resolver Name</label>
+                    <input type="text" id="resolver" name="resolver" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resolution_date">Resolution Date</label>
+                    <input type="date" id="resolution_date" name="resolution_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resolution_method">Resolution Method</label>
+                    <textarea id="resolution_method" name="resolution_method" rows="4"
+                        placeholder="Describe how the issue was resolved" required></textarea>
+                </div>
+
+                <button type="submit" class="resolved-btn">Mark as Resolved</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
