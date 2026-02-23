@@ -1,14 +1,20 @@
 {
-  "name": "issue-report",
-  "version": "1.0.0",
-  "description": "Issue reporting website",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.18.2",
-    "sqlite3": "^5.1.6"
-  }
+    "name": "issue-report",
+    "version": "1.0.0",
+    "description": "Issue reporting website rebuilt with Next.js",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next lint"
+    },
+    "dependencies": {
+        "chart.js": "^4.4.1",
+        "next": "^14.1.0",
+        "react": "^18.2.0",
+        "react-chartjs-2": "^5.2.0",
+        "react-dom": "^18.2.0",
+        "sqlite3": "^5.1.7"
+    }
 }
